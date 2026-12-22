@@ -6,16 +6,16 @@
     box.querySelectorAll(".buttons button")[i].click();
   }
   function answer(id) {
-    if (!$("answer")) click(tasks[id][4]);
-    $("answer").value = "incorrecto";
-    click();
-    if (!$("feedback").textContent) throw Error("Falta el mensaje de error");
-    $("answer").value = labs[id][3];
-    click();
-    click();
-    events.push("JS " + id);
-  }
-  $("start").click();
+if (document.querySelector("#answer, input:not([type=radio])")) throw Error("Las runas no deben pedir texto");
+const correct = id < 6 ? tasks[id][4] : [0, 1, 1][id - 6];
+ const wrong = [...box.querySelectorAll('input[name="rune-answer"]')].find(o => Number(o.value) !== correct);
+wrong.click(); click();
+if (!$("feedback").textContent) throw Error("Falta el mensaje de error");
+box.querySelector('input[name="rune-answer"][value="' + correct + '"]').click(); click();
+click();
+events.push("JS " + id);
+}
+$("start").click();
   click();
   for (let j = 0; j < 32000; j++) {
     if (box.open) {
@@ -29,10 +29,15 @@
           return [events, book.learned, box.querySelector("h2").textContent];
         click();
       } else if (mode === "end") {
-        events.push("portal " + stage);
-        click();
-        click();
-      } else if (mode === "duel") {
+ events.push("portal " + stage);
+ click();
+ } else if (mode === "choice") {
+ box.querySelector('input[name="story-choice"][value="0"]').click();
+ box.querySelectorAll(".buttons button")[0].click();
+ events.push("choice");
+ } else if (mode === "intro") {
+ click();
+ } else if (mode === "duel") {
         events.push("Nox");
         click();
       } else if (mode === "lost") {

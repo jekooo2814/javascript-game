@@ -54,6 +54,7 @@ let book = {
   muted: false,
   reduced: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false,
   won: false,
+  decisions: [],
   seed: Math.floor(Math.random() * 900000) + 100000,
 };
 try {
@@ -61,6 +62,7 @@ try {
   Object.assign(book, saved);
   if (!Array.isArray(book.best)) book.best = [0, 0, 0];
   if (!Array.isArray(book.learned)) book.learned = [];
+  if (!Array.isArray(book.decisions)) book.decisions = [];
   if (!Number.isInteger(book.seed)) book.seed = Math.floor(Math.random() * 900000) + 100000;
 } catch {}
 mute = book.muted;
@@ -118,6 +120,7 @@ function resetJourney() {
     learned: [],
     resume: null,
     won: false,
+    decisions: [],
     seed: Math.floor(Math.random() * 900000) + 100000,
     ...prefs,
   });
@@ -442,5 +445,51 @@ function finish() {
   );
   [60, 64, 67, 72, 76, 79, 84].forEach((a, i) =>
     note(a, 0.6, 0.12, "triangle", i * 0.12),
+  );
+}
+const crossroads = [
+  {
+    title: ["?A qui?n escuchar? Luma en las cumbres?", "Who will Luma listen to in the peaks?"],
+    text: ["Brizna se?ala una melod?a que baja de la nieve. Las huellas de Nox se pierden en la otra direcci?n.", "Brizna points to a melody drifting down from the snow. Nox?s footprints fade in the other direction."],
+    options: [["Seguir la canci?n de Alba", "Follow Alba?s song"], ["Seguir las huellas de Nox", "Follow Nox?s footprints"]],
+    notes: ["La canci?n te acompa?a con una carga de luz.", "Las sombras te reconocen y te regalan una carga de luz."],
+    notesEn: ["The song travels with you as one charge of light.", "The shadows recognise you and offer one charge of light."],
+  },
+  {
+    title: ["?Qu? aprender? Luma de las sombras?", "What will Luma learn from the shadows?"],
+    text: ["Antes de entrar al santuario, la voz de Alba y el silencio de Nox esperan una respuesta.", "Before entering the shrine, Alba?s voice and Nox?s silence wait for an answer."],
+    options: [["Responder con una canci?n", "Answer with a song"], ["Prometer que las estrellas volver?n", "Promise the stars will return"]],
+    notes: ["Un ?ltimo destello ilumina tu camino.", "La promesa enciende el mismo destello en tu bufanda."],
+    notesEn: ["One last spark lights your way.", "The promise kindles the same spark in your scarf."],
+  },
+];
+function chapterChoice() {
+  const choice = crossroads[stage];
+  mode = "choice";
+  panel(
+    en() ? choice.title[1] : choice.title[0],
+    '<p class="story-copy">' + (en() ? choice.text[1] : choice.text[0]) + "</p>" +
+      '<div class="choices">' + choice.options.map((option, i) =>
+        '<label class="choice"><input type="radio" name="story-choice" value="' + i + '"><span>' + (en() ? option[1] : option[0]) + "</span></label>"
+      ).join("") + "</div>",
+    [
+      ["Confirmar elecci?n", () => {
+        const selected = box.querySelector('input[name="story-choice"]:checked');
+        if (!selected) {
+          $("feedback").textContent = en() ? "Choose how Luma continues." : "Elige c?mo seguir? Luma.";
+          return;
+        }
+        const picked = Number(selected.value);
+        book.decisions[stage] = picked;
+        lumen = Math.min(3, lumen + 1);
+        book.resume.energy = lumen;
+        persist();
+        begin(stage + 1, book.resume);
+        mode = "intro";
+        const echo = en() ? choice.notesEn[picked] : choice.notes[picked];
+        box.querySelector(".story-copy").insertAdjacentHTML("beforeend", '<strong class="choice-echo">? ' + echo + "</strong>");
+      }],
+    ],
+    "? " + (en() ? "A CHOICE BETWEEN LIGHTS" : "UNA ELECCI?N ENTRE LUCES"),
   );
 }

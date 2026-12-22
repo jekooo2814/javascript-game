@@ -69,8 +69,8 @@
   enterBoss();
   box.close();
   for (let i = 0; i < 4; i++) damageBoss();
-  check("Cuatro impactos abren la runa del sello", boss.hp === 8 && mode === "code" && !!$("answer"));
-  $("answer").value = labs[6][3];
+  check("Cuatro impactos abren la runa del sello", boss.hp === 8 && mode === "code" && !!$("box").querySelector('input[name="rune-answer"]'));
+  box.querySelector('input[name="rune-answer"][value="' + 0 + '"]').click();
   box.querySelectorAll(".buttons button")[0].click();
   box.querySelectorAll(".buttons button")[0].click();
   box.querySelectorAll(".buttons button")[0].click();

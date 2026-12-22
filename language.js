@@ -39,12 +39,12 @@ const englishLabs = [
   ],
   [
     "Operators",
-    "Your height is 115. Write one statement using += to reach 180.",
+    "Your height is 115 and the wall is 180. Which value should you add with += to clear it?",
     "115 + 65 equals 180. The += operator stores the sum in the same variable.",
   ],
   [
     "Conditions",
-    "Compare hielo with 4. The result should be true if both are strictly equal.",
+    "You want to know whether hielo holds exactly the same value as the number 4. Which comparison returns true?",
     "=== compares both value and type. A single = assigns a value.",
   ],
   [
@@ -54,7 +54,7 @@ const englishLabs = [
   ],
   [
     "Arrays",
-    "Access the last element of the saltos array containing 80, 115 and 180.",
+    "The saltos array contains 80, 115 and 180. Which index chooses the 180 jump?",
     "Indices start at zero. The last index is the length minus one.",
   ],
   [
@@ -74,7 +74,7 @@ const englishLabs = [
   ],
   [
     "Return values",
-    "Complete the function body with a statement returning the sum of a and b.",
+    "The unir(a, b) function must return the sum of both arguments. Which statement does that?",
     "With numbers, + adds the arguments. return passes that value to the caller of unir.",
   ],
 ];

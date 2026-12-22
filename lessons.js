@@ -60,7 +60,7 @@ const labs = [
   ],
   [
     "Operadores",
-    "Tienes 115 de altura. Escribe una única instrucción con += para llegar a 180.",
+    "Tienes 115 de altura y la pared mide 180. ¿Qué valor debes sumar con += para superarla?",
     "altura += …;",
     "altura += 65;",
     (s) => /^altura\s*\+=\s*65$/.test(s),
@@ -68,7 +68,7 @@ const labs = [
   ],
   [
     "Condiciones",
-    "Escribe una comparación entre hielo y 4 que dé true si ambos son idénticos.",
+    "Quieres saber si hielo contiene exactamente el mismo valor que el número 4. ¿Qué comparación devuelve true?",
     "hielo … 4",
     "hielo === 4",
     (s) => /^hielo\s*===\s*4$/.test(s),
@@ -84,7 +84,7 @@ const labs = [
   ],
   [
     "Arrays",
-    "Escribe el acceso al último elemento del array saltos que contiene 80, 115 y 180.",
+    "El array saltos contiene 80, 115 y 180. ¿Qué índice elige el salto de 180?",
     "saltos[…]",
     "saltos[2]",
     (s) => /^saltos\s*\[\s*(2|saltos\.length\s*-\s*1)\s*\]$/.test(s),
@@ -116,45 +116,44 @@ const labs = [
   ],
   [
     "Retorno",
-    "Completa el cuerpo de la función con una instrucción que devuelva la suma de a y b.",
+    "La función unir(a, b) debe devolver la suma de sus dos argumentos. ¿Qué instrucción lo hace?",
     "function unir(a,b) { … }",
     "return a + b;",
     (s) => /^return\s+(a\s*\+\s*b|b\s*\+\s*a)$/.test(s),
     "Con números, + suma los dos argumentos. return entrega ese valor a quien llamó a unir.",
   ],
 ];
+
 function terminal(g) {
-  mode = "code";
-  let [title, desc, code, opts, correct, hint] = tasks[g.id];
-  if (en()) [title, desc, hint] = englishTasks[g.id];
-  panel(
-    title,
-    "<p>" + desc + "</p><pre></pre>",
-    opts.map((value, i) => [
-      value,
-      () => {
-        if (i !== correct) {
-          $("feedback").textContent = hint;
-          note(40);
-          return;
-        }
-        practice(g.id, () => activate(g));
-      },
-    ]),
-    "RUNAS JS    /   0" + (g.id + 1) + "   ·   LEE",
-  );
-  box.querySelector("pre").textContent = code;
+  practice(g.id, () => activate(g));
 }
 function practice(id, done) {
   mode = "code";
   let [topic, desc, template, example, test, explain] = labs[id];
   if (en()) [topic, desc, explain] = englishLabs[id];
+  // Las nueve runas usan las alternativas de tareas, sin campo de texto.
+  let options, correct, hint;
+  if (tasks[id]) {
+    [, desc, , options, correct, hint] = tasks[id];
+    if (en()) [desc, , hint] = englishTasks[id];
+  } else {
+    const sets = [
+      { desc: en() ? "Nox keeps the dawn inside an object. Which expression reads its property?" : "Nox guarda el amanecer dentro de un objeto. ?Qu? expresi?n lee su propiedad?", options: ["sol.dia", "sol(dia)", "dia.sol"], correct: 0, hint: en() ? "Use a dot and the exact property name." : "Usa un punto y el nombre exacto de la propiedad." },
+      { desc: en() ? "To unlock the cage, both luz and valor must be true. Which condition works?" : "Para abrir la jaula, luz y valor deben ser verdaderos a la vez. ?Qu? condici?n funciona?", options: ["luz || valor", "luz && valor", "!luz && valor"], correct: 1, hint: en() ? "&& returns true only when both sides are true." : "&& solo devuelve true cuando ambos lados son verdaderos." },
+      { desc: en() ? "unir(a, b) must return the sum of both arguments. Which option does it?" : "unir(a, b) debe devolver la suma de ambos argumentos. ?Qu? opci?n lo consigue?", options: ["a + b", "return a + b;", "console.log(a + b);"], correct: 1, hint: en() ? "return sends the sum back to whoever called unir." : "return entrega la suma a quien llam? a unir." },
+    ][id - 6];
+    ({ desc, options, correct, hint } = sets);
+  }
   function check() {
-    let source = $("answer").value.trim().replace(/;$/, "").trim();
-    if (!test(source)) {
-      $("feedback").textContent = en()
-        ? "Check the names and operators. Follow the format in the example."
-        : "Revisa los nombres y los operadores. Usa la forma indicada en el ejemplo.";
+    const choice = box.querySelector('input[name="rune-answer"]:checked');
+    if (!choice) {
+      $("feedback").textContent = en() ? "Choose an option first." : "Elige una opci?n antes de comprobar.";
+      return;
+    }
+    if (Number(choice.value) !== correct) {
+      $("feedback").textContent = hint;
+      choice.closest("label").classList.add("wrong");
+      choice.disabled = true;
       note(42);
       return;
     }
@@ -163,35 +162,23 @@ function practice(id, done) {
       "Runa restaurada",
       "<pre></pre><p>" + explain + "</p>",
       [["Continuar", done]],
-      "✦   " + topic.toUpperCase(),
+      "? " + topic.toUpperCase(),
     );
-    box.querySelector("pre").textContent = source;
+    box.querySelector("pre").textContent = example;
   }
   panel(
     topic,
-    "<p>" +
-      desc +
-      '</p><pre></pre><input aria-label="Tu código" autocomplete="off" autocapitalize="off" spellcheck="false" id="answer" placeholder="Escribe aquí tu código">',
+    "<p>" + desc + '</p><pre></pre><div class="choices" role="radiogroup" aria-label="' +
+      (en() ? "Choose an answer" : "Elige una respuesta") + '">' +
+      options.map((value, i) =>
+        '<label class="choice"><input type="radio" name="rune-answer" value="' + i + '"><span>' + value + '</span></label>'
+      ).join("") + "</div>",
     [
       ["Comprobar", check],
-      [
-        "Pista",
-        () => {
-          $("feedback").textContent =
-            explain +
-            (en() ? " Valid example → " : " Ejemplo válido → ") +
-            example;
-        },
-      ],
+      ["Pista", () => { $("feedback").textContent = hint; }],
     ],
-    "RUNAS JS    /   0" + (id + 1) + "   ·   ESCRIBE",
+    "RUNAS JS / 0" + (id + 1) + " ? ELIGE",
   );
   box.querySelector("pre").textContent = template;
-  $("answer").onkeydown = (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      check();
-    }
-  };
-  if (innerHeight > 600) $("answer").focus();
+  box.querySelector("input").focus();
 }

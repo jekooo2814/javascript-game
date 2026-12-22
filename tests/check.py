@@ -16,12 +16,13 @@ with sync_playwright() as pw:
 
     def page(mobile=False):
         size = (390, 844) if mobile else (1200, 675)
-        p = browser.new_page(viewport=dict(zip(["width","height"],size)),has_touch=mobile)
+        p = browser.new_page(viewport=dict(zip(["width", "height"], size)), has_touch=mobile)
         p.set_default_timeout(8000)
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.goto(url)
         return p
 
+    campaign = (root / "tests/campaign.js").read_text().strip().rstrip(";")
     for case, (mobile, english) in enumerate([(False, False), (True, False), (False, True), (True, True)]):
         p = page(mobile)
         p.evaluate(f"book.seed = {[104729, 271828, 314159, 161803][case]}")
@@ -30,19 +31,22 @@ with sync_playwright() as pw:
             assert p.inner_text("#start") == "Start adventure"
             p.reload()
             assert p.evaluate("document.documentElement.lang") == "en"
-        result = p.evaluate((root/"tests/campaign.js").read_text().strip().rstrip(";"))
+        result = p.evaluate(campaign)
         print(result)
         assert result[1] == list(range(9))
         assert result[2] == ("The first morning" if english else "La primera mañana")
+        assert p.evaluate("book.decisions.length === 2") if result[0].count("choice") == 2 else True
         p.close()
+
     extra_seeds = [int(value) for value in os.getenv("SEEDS", "").split(",") if value.strip()]
     for seed in extra_seeds:
         p = page()
         p.evaluate(f"book.seed = {seed}")
-        result = p.evaluate((root/"tests/campaign.js").read_text().strip().rstrip(";"))
+        result = p.evaluate(campaign)
         print(f"Semilla {seed}: campaña completa, {result[0].count('retry')} reintentos")
         assert result[1] == list(range(9)) and result[2] == "La primera mañana"
         p.close()
+
     p = page()
     p.locator('#title button[data-menu]', has_text="Capítulos").click()
     assert p.locator("button.chapter:disabled").count() == 2
@@ -61,11 +65,12 @@ with sync_playwright() as pw:
     assert p.evaluate("box.open && mode==='pause'")
     p.click("text=Seguir")
     p.evaluate("terminal(gates[0])")
-    p.get_by_role("button", name="false",exact=True).click()
+    p.get_by_role("radio", name="false", exact=True).click()
+    p.get_by_role("button", name="Comprobar", exact=True).click()
     assert p.inner_text("#feedback")
-    p.get_by_role("button", name="true",exact=True).click()
-    p.fill("#answer","let luz = true;")
-    p.press("#answer","Enter")
+    assert p.locator("#box input:not([type=radio])").count() == 0
+    p.get_by_role("radio", name="true", exact=True).click()
+    p.get_by_role("button", name="Comprobar", exact=True).click()
     p.click("text=Continuar")
     assert p.evaluate("mode === 'memory' && gates[0].on")
     p.click("text=Seguir viaje")
@@ -79,21 +84,23 @@ with sync_playwright() as pw:
     p.evaluate("()=>{learn(1);learn(2);press('w');step(.01);press('w');step(.01);press('shift')}")
     assert p.evaluate("!airJump && cooldown>0")
     p.close()
+
     p = page()
-    mechanics = p.evaluate((root/"tests/mechanics.js").read_text().strip().rstrip(";"))
+    mechanics = p.evaluate((root / "tests/mechanics.js").read_text().strip().rstrip(";"))
     print(mechanics)
     assert len(mechanics) == 18
     p.close()
+
     p = page(True)
     p.tap("#start")
     p.tap("text=Entrar al mundo")
     p.tap("#jump")
     p.wait_for_function("p.y < 395")
     p.tap("#pause")
-    p.locator("dialog button",has_text="Ajustes").tap()
-    p.locator("dialog button",has_text="Exploración").tap()
+    p.locator("dialog button", has_text="Ajustes").tap()
+    p.locator("dialog button", has_text="Exploración").tap()
     assert p.evaluate("book.assist")
-    p.locator("dialog button",has_text="English").tap()
+    p.locator("dialog button", has_text="English").tap()
     assert p.inner_text("h2") == "Settings"
     p.tap("text=Back")
     assert p.inner_text("h2") == "Pause"
@@ -113,4 +120,4 @@ with sync_playwright() as pw:
     assert not errors, errors
     print("Menús, controles, guardado, habilidades y reintentos correctos.")
     browser.close()
-server.shutdown()
+    server.shutdown()
