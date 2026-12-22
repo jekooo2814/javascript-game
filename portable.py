@@ -1,5 +1,6 @@
 """Empaqueta el juego y las licencias en un HTML autónomo."""
 from pathlib import Path
+from urllib.parse import unquote
 import base64
 import re
 
@@ -9,6 +10,9 @@ css = (base/'style.css').read_text(encoding="utf-8")
 html = re.sub(r'<link rel="stylesheet" href="style.css"\s*/?>',lambda m: '<style>'+css+'</style>',html)
 def embed(match):
     return '<script>'+ (base/match[1]).read_text(encoding="utf-8") + '</script>'
+# Preserva la URL pública de cualquier README al mejorar el juego o cambiar su nombre.
+readme = unquote((base/'README.md').read_text(encoding='utf-8'))
+page = re.search(r'https://[\w.-]+\.github\.io/([\w.-]+)/', readme).group(0)
 html = re.sub(r'<script src="([^"]+)"></script>',embed,html)
 for filename, kind in [('cinzel.ttf','font/ttf'),('cover.png','image/png'),('valley.png','image/png'),('luma.svg','image/svg+xml')]:
     path = 'assets/'+filename
