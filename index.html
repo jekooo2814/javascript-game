@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luma · Islas del Ocaso</title>
+<link rel="icon" href="assets/luma.svg">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main><canvas id="screen" height="1080" width="1920"></canvas>
+<footer><button id="left">‹</button><button id="right">›</button><button id="fire" aria-label="Disparo">✧</button><button id="dash" aria-label="Impulso">»</button><button id="jump" aria-label="Salto">↑</button></footer></main>
+<section id="title">
+<div class="start">
+<h1>Luma</h1><div class="sub">Islas del Ocaso</div>
+<div class="filigree">✦</div>
+<button class="gold" id="start">Comenzar aventura</button>
+<button onclick="chapters()"><i>♢</i>Capítulos</button>
+<button onclick="journal()"><i>✧</i>Diario de Luma</button>
+<button onclick="settings()"><i>⚙︎</i>Ajustes</button>
+</div>
+<div id="embers"></div>
+</section>
+<aside>
+<button id="sound" aria-label="Sonido" title="Sonido">♫</button>
+<button id="pause" aria-label="Pausa" title="Pausa">Ⅱ</button>
+<button id="full" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+</aside>
+<dialog id="box"></dialog>
+<script src="lessons.js"></script><script src="world.js"></script><script src="menu.js"></script><script src="game.js"></script>
+</body></html>
