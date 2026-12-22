@@ -1,5 +1,7 @@
 # Luma · Islas del Ocaso
 
+**[Jugar en el navegador / Play in your browser](https://jekooo2814.github.io/luma-islas-del-ocaso/)**
+
 [English](#english) · [Descargar el proyecto / Download ZIP](https://github.com/jekooo2814/luma-islas-del-ocaso/archive/refs/heads/main.zip)
 
 Cambia entre español e inglés en la portada o en Ajustes. Para crear una versión de un solo archivo con todos los recursos, ejecuta `python3 portable.py`.
