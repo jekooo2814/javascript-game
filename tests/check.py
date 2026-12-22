@@ -22,8 +22,9 @@ with sync_playwright() as pw:
         p.goto(url)
         return p
 
-    for mobile, english in [(False, False), (True, False), (False, True), (True, True)]:
+    for case, (mobile, english) in enumerate([(False, False), (True, False), (False, True), (True, True)]):
         p = page(mobile)
+        p.evaluate(f"book.seed = {[104729, 271828, 314159, 161803][case]}")
         if english:
             p.click("#language")
             assert p.inner_text("#start") == "Start adventure"
@@ -34,8 +35,16 @@ with sync_playwright() as pw:
         assert result[1] == list(range(9))
         assert result[2] == ("The first morning" if english else "La primera mañana")
         p.close()
+    extra_seeds = [int(value) for value in os.getenv("SEEDS", "").split(",") if value.strip()]
+    for seed in extra_seeds:
+        p = page()
+        p.evaluate(f"book.seed = {seed}")
+        result = p.evaluate((root/"tests/campaign.js").read_text().strip().rstrip(";"))
+        print(f"Semilla {seed}: campaña completa, {result[0].count('retry')} reintentos")
+        assert result[1] == list(range(9)) and result[2] == "La primera mañana"
+        p.close()
     p = page()
-    p.click("text=Capítulos")
+    p.locator('#title button[data-menu]', has_text="Capítulos").click()
     assert p.locator("button.chapter:disabled").count() == 2
     p.click("text=Volver")
     p.click("text=Diario de Luma")
@@ -58,6 +67,8 @@ with sync_playwright() as pw:
     p.fill("#answer","let luz = true;")
     p.press("#answer","Enter")
     p.click("text=Continuar")
+    assert p.evaluate("mode === 'memory' && gates[0].on")
+    p.click("text=Seguir viaje")
     p.reload()
     p.click("#start")
     p.click("text=Entrar al mundo")
@@ -67,6 +78,11 @@ with sync_playwright() as pw:
     assert p.evaluate("health===3 && !box.open")
     p.evaluate("()=>{learn(1);learn(2);press('w');step(.01);press('w');step(.01);press('shift')}")
     assert p.evaluate("!airJump && cooldown>0")
+    p.close()
+    p = page()
+    mechanics = p.evaluate((root/"tests/mechanics.js").read_text().strip().rstrip(";"))
+    print(mechanics)
+    assert len(mechanics) == 18
     p.close()
     p = page(True)
     p.tap("#start")
@@ -83,6 +99,17 @@ with sync_playwright() as pw:
     assert p.inner_text("h2") == "Pause"
     p.tap("text=Resume")
     assert p.evaluate("book.lang === 'en' && !box.open")
+    p.evaluate("[2, 4].forEach(learn)")
+    for width, height in [(390, 844), (320, 568), (844, 390)]:
+        p.set_viewport_size({"width": width, "height": height})
+        p.wait_for_timeout(80)
+        assert p.evaluate("""() => {
+          const visible = [...document.querySelectorAll('footer button:not([hidden])')];
+          return visible.length === 6 && visible.every(button => {
+            const r = button.getBoundingClientRect();
+            return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && r.width >= 44;
+          }) && document.documentElement.scrollWidth <= innerWidth;
+        }""")
     assert not errors, errors
     print("Menús, controles, guardado, habilidades y reintentos correctos.")
     browser.close()

@@ -81,19 +81,30 @@ const englishLabs = [
 const englishStory = [
   [
     "The day the sun stood still",
-    "“Wake up, Luma. I’m Brizna, the last spark of the lighthouse. Nox has locked away the dawn. Your sister Alba is still inside, holding the light in her hands.”",
-    "Find both JS runes and cross the portal. Jump on shadows or shoot with X. Collect three crystals to recover one heart.",
+    "For generations, Alba brought the days and Nox protected the nights. Today the sun never finished rising. “Your sister is at the lighthouse, holding the dawn so it won’t fade,” Brizna explains. “Nox closed the path. I was his spark… and I ran when he needed me most.”",
+    "Repair the two runes Alba left in the forest and cross the portal. Jump on shadows or shoot with X. Every three crystals restore one heart and charge Brizna’s light.",
   ],
   [
     "A voice in the ice",
-    "A melody drifts from behind the frozen waterfall. It’s the song Alba taught you. Between two notes you hear her voice. “Nox used to guard the lighthouse. He thinks the dawn will erase his night forever.”",
-    "Disable the laser and rebuild the path. Jump again in midair to reach higher platforms.",
+    "Behind the frozen waterfall plays the three-note song Alba taught you. Her voice reaches through a rune: “Nox doesn’t want to destroy the day. He fears no one will look at his stars after dawn. Repair the lighthouse, Luma; don’t erase the night.”",
+    "Disable the laser and rebuild the path. Dash through shadows and ride the moving platforms to new heights.",
   ],
   [
     "The last guardian",
-    "“I’m afraid of the dark too,” Brizna admits. “But without the night I would never have seen my own light.” The sanctuary shakes. Only two runes stand between Luma and Alba’s prison.",
-    "Charge the portal to face Nox. Dash through the shadows.",
+    "“Nox and I were the same flame,” Brizna admits. “He mistook my fear for goodbye. If you can be afraid and keep going too, perhaps he’ll understand he isn’t alone.” Beyond the shrine, Alba holds three seals around the dawn.",
+    "Recover the last two runes. Gather light for Brizna’s Pulse and prepare to free the lighthouse’s three seals.",
   ],
+];
+const englishMemories = [
+  ["The forest message", "Alba", "“If you lit this rune, you’re on the right path. I wrote them to guide anyone coming to the lighthouse. Code isn’t a lock: it’s a promise that a path can be repaired.”"],
+  ["The second note", "Alba", "“When one jump isn’t enough, find another way forward. I taught you to add because no one grows all at once. I still have some light; I’ll keep singing so you can find me.”"],
+  ["The icy confession", "Nox", "“Alba came to talk, not to imprison me. I closed the doors before listening. When I stopped the sun, I trapped the dawn in her hands. I don’t know how to go back without losing everything I was.”"],
+  ["A way back", "Alba", "“Every tile repeats the same signal. That was our song: one voice began and the other answered. Nox needs an answer too, even if he doesn’t know how to ask yet.”"],
+  ["Brizna’s gift", "Brizna", "“Crystals hold small moments of courage. Mine, Alba’s and now yours. With three charges I can surround you with a pulse of light: use it when shadows close your path.”"],
+  ["Before the lighthouse", "Alba", "“The seals don’t contain Nox; they contain his fear. Free all three and remember that a whole dawn also needs a night waiting for it.”"],
+  ["Property of the sky", "Nox", "“You still use Alba’s language. She said a star wasn’t something I could own. Perhaps protecting never meant locking away.”"],
+  ["Two conditions", "Alba", "“Light and courage only open the cage together. We did it, Luma. Now let Nox see inside the lighthouse: one choice remains and it must be his.”"],
+  ["The space between lights", "Luma", "“I haven’t come to choose between sun and stars. I came to find my sister and show you neither needs to disappear for the other to shine.”"],
 ];
 const phrases = {
   "Bosque del ocaso": "Duskwood",
@@ -187,6 +198,94 @@ const phrases = {
   Comprobar: "Check",
   Pista: "Hint",
   "Runa restaurada": "Rune restored",
+  "Restaura el amanecer. Comprende la noche.": "Restore the dawn. Understand the night.",
+  "Teclado · Táctil · Guardado automático": "Keyboard · Touch · Autosave",
+  "Nueva aventura": "New adventure",
+  "✦ Amanecer restaurado · 9/9 runas": "✦ Dawn restored · 9/9 runes",
+  "3 capítulos · 9 runas · Una aventura completa": "3 chapters · 9 runes · A complete adventure",
+  "Capítulo ": "Chapter ",
+  " / 3 · ": " / 3 · ",
+  "/9 runas": "/9 runes",
+  "El amanecer ha vuelto": "Dawn has returned",
+  "Sello ": "Seal ",
+  " / 3 · Rompe la defensa de Nox": " / 3 · Break Nox’s defenses",
+  "Portal abierto · alcanza la siguiente isla": "Portal open · reach the next island",
+  "Runa ": "Rune ",
+  "/2 · ": "/2 · ",
+  "Empezar de nuevo": "Start over",
+  "Crear nueva aventura": "Create new adventure",
+  "Conservar partida": "Keep current game",
+  "Una nueva aventura crea otra disposición de cristales, sombras y ataques. Se reemplazará el progreso de la partida actual.": "A new adventure changes crystals, shadows and attacks. It replaces the progress of your current game.",
+  "El idioma y los ajustes se conservarán.": "Language and settings will be kept.",
+  "Restaura el portal del capítulo anterior.": "Restore the previous chapter’s portal.",
+  "✓ COMPLETO": "✓ COMPLETE",
+  "Sigue las señales de Alba y aprende a correr, saltar y lanzar destellos.": "Follow Alba’s signals and learn to run, jump and cast sparks.",
+  "Domina el doble salto y el impulso entre hielo y plataformas móviles.": "Master double jump and dash among ice and moving platforms.",
+  "Carga el Pulso de Brizna y libera los tres sellos del faro.": "Charge Brizna’s Pulse and free the three lighthouse seals.",
+  "Seguir viaje": "Continue journey",
+  RECUERDO: "MEMORY",
+  "HABILIDADES, RECUERDOS Y CÓDIGO": "SKILLS, MEMORIES AND CODE",
+  Destello: "Spark",
+  "X · Dispara a las sombras": "X · Shoot the shadows",
+  "Doble salto": "Double jump",
+  "Salta de nuevo en el aire": "Jump again in midair",
+  "Se aprende en el capítulo 1": "Learned in chapter 1",
+  "Mayús · Atraviesa peligros": "Shift · Dash through danger",
+  "Se aprende en el capítulo 2": "Learned in chapter 2",
+  "Pulso de Brizna": "Brizna’s Pulse",
+  "C · Consume tres cargas de luz": "C · Uses three light charges",
+  "Se desbloquea en el capítulo 3": "Unlocked in chapter 3",
+  SEMILLA: "SEED",
+  "Restaura esta runa para recuperar su recuerdo.": "Restore this rune to recover its memory.",
+  "Juega a tu manera": "Play your way",
+  "Exploración elimina el daño de enemigos y golpes de Nox. Las caídas siempre devuelven al último punto de control.": "Exploration removes damage from enemies and Nox’s blows. Falls always return you to the last checkpoint.",
+  "Guardado automático en este navegador": "Autosaved in this browser",
+  "Movimiento reducido": "Reduced motion",
+  "OBJETIVO ACTUAL": "CURRENT OBJECTIVE",
+  " cristales": " crystals",
+  " / 2 runas": " / 2 runes",
+  " / 3 luz": " / 3 light",
+  "Usa C para el Pulso de Brizna.": "Press C for Brizna’s Pulse.",
+  "OBJETIVO DEL CAPÍTULO": "CHAPTER OBJECTIVE",
+  SALTAR: "JUMP",
+  DISPARAR: "SHOOT",
+  ESPACIO: "SPACE",
+  "Salto mejorado · Pulso de Brizna con C": "Jump upgraded · Brizna’s Pulse with C",
+  "cristales encontrados": "crystals found",
+  "Alba contesta con la segunda nota de la canción. Brizna despliega sus alas: «Tu doble salto ya está listo. La voz viene de las cumbres; ahora sabemos que Alba puede comunicarse a través de las runas».": "Alba answers with the song’s second note. Brizna spreads her wings: “Your double jump is ready. The voice comes from the peaks; now we know Alba can speak through the runes.”",
+  "La bufanda de Luma arde con una luz serena. «Por eso Nox protegía la nieve con un láser», dice Brizna. «No quería herirnos; intentaba cerrar el camino. Tendrás que usar el impulso para seguir».": "Luma’s scarf glows with a calm light. “That’s why Nox guarded the snow with a laser,” Brizna says. “He didn’t want to hurt us; he was closing the path. You’ll have to dash to continue.”",
+  "Caparazón agrietado · golpéala otra vez": "Shell cracked · strike it again",
+  "Pulso de Brizna · disponible en el capítulo 3": "Brizna’s Pulse · available in chapter 3",
+  "Reúne tres cargas de luz": "Gather three light charges",
+  "PORTAL ABIERTO": "PORTAL OPEN",
+  "PORTAL SELLADO": "PORTAL SEALED",
+  BRIZNA: "BRIZNA",
+  "«Cuando amanezca, ¿quién recordará las estrellas?» Nox alza el primer sello. Alba sigue cantando dentro del faro.": "“When dawn breaks, who will remember the stars?” Nox raises the first seal. Alba is still singing inside the lighthouse.",
+  "Salta las ondas rojas. Cada cuatro impactos rompe un sello.": "Jump the red waves. Every four hits breaks a seal.",
+  "El sello de la memoria": "The memory seal",
+  "«Alba también intentó devolverme la luz», murmura Nox. La noche se agrieta y marcas rojas anuncian dónde caerán sus cometas.": "“Alba tried to bring back my light too,” Nox murmurs. The night cracks and red marks reveal where his comets will fall.",
+  "Apártate de los anillos del suelo y aprovecha el segundo sello.": "Move away from the ground rings and break the second seal.",
+  "La última noche": "The last night",
+  "«Si rompes este sello no quedará nada de mí», teme Nox. Del otro lado, Alba responde: «Quedará el guardián que elegiste ser».": "“If you break this seal nothing will remain of me,” Nox fears. From the other side, Alba replies: “The guardian you chose to be will remain.”",
+  "Combina salto, impulso y los tres tipos de ataque para liberar el último sello.": "Combine jumping, dashing and all three attack patterns to free the last seal.",
+  "FASE ": "PHASE ",
+  PULSO: "PULSE",
+  "Las ondas bajas se saltan, las altas se esquivan sin saltar y los anillos avisan dónde caerá un cometa. Volverás al principio del sello actual.": "Jump low waves, stay grounded under high ones and avoid the comet rings. You’ll return to the start of the current seal.",
+  "Una última elección": "One last choice",
+  "Abrir el faro": "Open the lighthouse",
+  "EL PACTO DEL FARO": "THE LIGHTHOUSE PACT",
+  "Los sellos caen, pero Luma no dispara. Alba baja la luz hasta dejarla entre los tres. «No he esperado tanto para elegir quién debe desaparecer», dice.": "The seals fall, but Luma doesn’t shoot. Alba lowers the light between the three of them. “I haven’t waited this long to choose who must disappear,” she says.",
+  "«¿Y si el amanecer me olvida?»": "“What if the dawn forgets me?”",
+  "Alba:": "Alba:",
+  "«Entonces enciende tú el faro cada noche y haz que te encuentre».": "“Then light the beacon every night and let it find you.”",
+  "El faro abre sus puertas. Alba abraza a Luma mientras Brizna dibuja la primera constelación del nuevo cielo. Nox deja pasar el sol y, por primera vez, no aparta la mirada.": "The lighthouse opens its doors. Alba hugs Luma while Brizna draws the first constellation in the new sky. Nox lets the sun through and, for the first time, doesn’t look away.",
+  "Desde entonces, Alba despierta la luz y Nox la acompaña hasta las estrellas. Las islas ya no viven en un ocaso eterno: cada día tiene un final, y cada noche, un guardián que sabe volver.": "Since then, Alba wakes the light and Nox follows it to the stars. The isles no longer live in endless dusk: every day has an ending, and every night, a guardian who knows the way home.",
+  runas: "runes",
+  semilla: "seed",
+  "Aventura de Luma entre islas flotantes": "Luma’s adventure among the floating isles",
+  "Controles táctiles": "Touch controls",
+  Izquierda: "Left",
+  Derecha: "Right",
 };
 for (const key of [
   "Bosque del ocaso",
@@ -210,9 +309,12 @@ function applyLanguage() {
   document.documentElement.lang = en() ? "en" : "es";
   document.title = "Luma · " + tr("Islas del Ocaso");
   document.querySelector(".sub").textContent = tr("Islas del Ocaso");
+  document.querySelector(".tagline").textContent = tr("Restaura el amanecer. Comprende la noche.");
+  document.querySelector(".title-help").textContent = tr("Teclado · Táctil · Guardado automático");
+  $("newGame").textContent = tr("Nueva aventura");
   $("language").textContent = en() ? "Español" : "English";
   document
-    .querySelectorAll(".start button:not(#start)")
+    .querySelectorAll(".start button[data-menu]")
     .forEach(
       (el, i) =>
         (el.lastChild.textContent = tr(
@@ -226,11 +328,16 @@ function applyLanguage() {
     fire: "Disparo",
     jump: "Salto",
     dash: "Impulso",
+    pulse: "Pulso de Brizna",
+    left: "Izquierda",
+    right: "Derecha",
   })) {
     const b = $(id);
     b.title = tr(key);
     b.setAttribute("aria-label", tr(key));
   }
+  $("screen").setAttribute("aria-label", tr("Aventura de Luma entre islas flotantes"));
+  document.querySelector("footer").setAttribute("aria-label", tr("Controles táctiles"));
 }
 function toggleLanguage() {
   book.lang = en() ? "es" : "en";

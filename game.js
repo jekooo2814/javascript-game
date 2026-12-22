@@ -164,6 +164,18 @@ function island(b, a) {
       x + j + 8,
       y + 7,
     );
+  if (b.axis) {
+    rect(x + 10, y + 25, w - 20, 4, "#77e8e088", 2);
+    const mx = x + w / 2;
+    light(mx, y + 36, 25, "#71fff077");
+    if (b.axis === "x") {
+      poly("#b9fff0", mx - 12, y + 36, mx - 3, y + 29, mx - 3, y + 43);
+      poly("#b9fff0", mx + 12, y + 36, mx + 3, y + 29, mx + 3, y + 43);
+    } else {
+      poly("#b9fff0", mx, y + 25, mx - 7, y + 33, mx + 7, y + 33);
+      poly("#b9fff0", mx, y + 47, mx - 7, y + 39, mx + 7, y + 39);
+    }
+  }
 }
 function gem(x, y, s = 1) {
   c.save();
@@ -228,15 +240,59 @@ function hero() {
   rect(-12, -25, 23, 3, "#ff9b43", 2);
   c.restore();
 }
+function drawFoe(f) {
+  const x = f.x, y = f.y;
+  c.save();
+  if (f.hit > 0 && Math.sin(t * 65) > 0) c.globalAlpha = 0.45;
+  if (f.type === 1) {
+    const flap = Math.sin(t * 17 + f.phase) * 8;
+    light(x, y, 34, "#ffbb6480");
+    for (const side of [-1, 1]) {
+      poly("#8c477a", x, y - 4, x + side * 29, y - 23 - flap, x + side * 24, y + 8, x + side * 6, y + 12);
+      poly("#ffb270", x + side * 8, y - 4, x + side * 24, y - 17 - flap, x + side * 18, y + 2);
+    }
+    oval(x, y, 12, 15, "#34213f");
+    oval(x, y - 3, 8, 6, "#ffdf86");
+    rect(x - 2, y - 8, 4, 10, "#fff7c7", 2);
+    c.restore();
+    return;
+  }
+  poly("#301630", x - 17, y, x - 21, y - 20, x, y - 10, x + 21, y - 20, x + 17, y);
+  rect(x - 20, y - 14, 40, 30, "#29132e", 12);
+  rect(x - 17, y - 13, 34, 10, "#e94062", 6);
+  poly("#fff3b9", x - 14, y - 10, x - 3, y - 6, x - 5, y - 2, x - 13, y - 4);
+  poly("#fff3b9", x + 14, y - 10, x + 3, y - 6, x + 5, y - 2, x + 13, y - 4);
+  for (const j of [-1, 1]) rect(x + j * 11 - 4, y + 12, 9, 6, "#ff5375", 3);
+  if (f.type === 2) {
+    poly("#716088", x - 23, y - 15, x - 17, y - 29, x, y - 36, x + 17, y - 29, x + 23, y - 15, x + 15, y - 18, x, y - 25, x - 15, y - 18);
+    rect(x - 13, y - 31, 26, 5, "#a391b5", 2);
+    if (f.hp === 1) poly("#f1c9ff", x - 2, y - 34, x - 6, y - 27, x + 1, y - 24, x - 2, y - 18, x + 6, y - 26, x + 1, y - 29);
+  }
+  c.restore();
+}
+function drawLumen(x, y) {
+  if (!has(4)) return;
+  rect(x, y, 184, 32, "#0a1730dc", 11);
+  label(tr("BRIZNA"), x + 10, y + 21, 10, "#ffe09b", "left", 750);
+  for (let i = 0; i < 3; i++) {
+    const fill = Math.max(0, Math.min(1, lumen - i));
+    rect(x + 70 + i * 34, y + 11, 28, 10, "#35405a", 4);
+    if (fill > 0) rect(x + 70 + i * 34, y + 11, 28 * fill, 10, lumen >= 3 ? "#ffe696" : "#76e8da", 4);
+  }
+}
 function render() {
   if (homeScreen) return;
+  if (epilogueStep >= 0) {
+    endingRender();
+    return;
+  }
   if (boss) {
     battleRender();
     return;
   }
   let a = colors[stage];
   c.save();
-  if (shake > 0) c.translate(Math.sin(t * 135) * 4, 0);
+  if (shake > 0 && !book.reduced) c.translate(Math.sin(t * 135) * 4, 0);
   sky(a);
   c.translate(-cam, 0);
   for (const b of platforms) island(b, a);
@@ -254,61 +310,23 @@ function render() {
     if (!g.on) label("▼", g.x, g.y - 80 + Math.sin(t * 4) * 4, 16, col);
   }
   for (let b of stars) if (!b.taken) gem(b.x, b.y + Math.sin(t * 3 + b.x) * 5);
-  for (let f of foes)
-    if (!f.dead) {
-      let x = f.x,
-        y = f.y + Math.sin(t * 10) * 2;
-      poly(
-        "#301630",
-        x - 17,
-        y,
-        x - 21,
-        y - 20,
-        x,
-        y - 10,
-        x + 21,
-        y - 20,
-        x + 17,
-        y,
-      );
-      rect(x - 20, y - 14, 40, 30, "#29132e", 12);
-      rect(x - 17, y - 13, 34, 10, "#e94062", 6);
-      poly(
-        "#fff3b9",
-        x - 14,
-        y - 10,
-        x - 3,
-        y - 6,
-        x - 5,
-        y - 2,
-        x - 13,
-        y - 4,
-      );
-      poly(
-        "#fff3b9",
-        x + 14,
-        y - 10,
-        x + 3,
-        y - 6,
-        x + 5,
-        y - 2,
-        x + 13,
-        y - 4,
-      );
-      for (let j of [-1, 1]) rect(x + j * 11 - 4, y + 12, 9, 6, "#ff5375", 3);
-    }
+  for (const f of foes) if (!f.dead) drawFoe(f);
   let endY = platforms.find((b) => b.x + b.w === 3480).y;
-  light(3350, endY - 65, 132, "#84ffeada");
+  const open = gates.every((g) => g.on);
+  light(3350, endY - 65, 132, open ? "#84ffeada" : "#8a75b855");
   for (let j = 0; j < 4; j++) {
     c.beginPath();
-    c.ellipse(3350, endY - 65, 42 + j * 4, 63 + j * 3, 0, 0, 7);
-    c.strokeStyle = j % 2 ? "#cefff3" : "#4beae6";
+    c.ellipse(3350, endY - 65, 42 + j * 4, 63 + j * 3, 0, 0, Math.PI * 2);
+    c.strokeStyle = open ? (j % 2 ? "#cefff3" : "#4beae6") : "#75658d";
     c.lineWidth = 3;
     c.stroke();
   }
+  label(open ? "✓" : "JS", 3350, endY - 59, 22, open ? "#e5fff7" : "#b5a4ca");
+  label(tr(open ? "PORTAL ABIERTO" : "PORTAL SELLADO"), 3350, endY - 147, 11, open ? "#caffef" : "#c0b1d2");
   hero();
   companion();
   drawShots();
+  pulseEffect();
   for (let q of particles) oval(q.x, q.y, q.life * 6, q.life * 6, q.color);
   c.restore();
   for (let j = 0; j < 44; j++) {
@@ -318,28 +336,32 @@ function render() {
     light(x, y, 7, "#ffcf6d66");
     oval(x, y, 1.7, 1.7, "#ffedab");
   }
-  rect(20, 20, 192, 46, "#120f2bc9", 23);
+  rect(20, 18, 192, 50, "#0b1329e8", 15);
   for (let i = 0; i < 3; i++) {
     let x = 47 + i * 29,
-      col = i < health ? "#ff6377" : "#625873";
-    oval(x - 5, 40, 6.6, 6.6, col);
-    oval(x + 5, 40, 6.6, 6.6, col);
-    poly(col, x - 11, 43, x, 54, x + 11, 43);
+      col = i < health ? "#ff7189" : "#625873";
+    oval(x - 5, 39, 6.6, 6.6, col);
+    oval(x + 5, 39, 6.6, 6.6, col);
+    poly(col, x - 11, 42, x, 53, x + 11, 42);
   }
-  gem(143, 43, 0.74);
-  label(count() + "/" + stars.length, 177, 49, 17);
-  if (W > 600) {
-    rect(W / 2 - 145, 20, 290, 46, "#07162bc9", 23);
-    label(
-      "0" + (stage + 1) + "   /   " + tr(worlds[stage]).toUpperCase(),
-      W / 2,
-      W > 600 ? 48 : 93,
-      16,
-    );
-  }
+  gem(143, 42, 0.74);
+  label(count() + "/" + stars.length, 177, 48, 17);
+  drawLumen(20, 77);
+  const compact = W < 600;
+  const ow = compact ? W - 40 : 420;
+  const ox = compact ? 20 : W / 2 - ow / 2;
+  const oy = compact ? 120 : 18;
+  rect(ox, oy, ow, 60, "#0b1329e8", 15);
+  label("0" + (stage + 1) + "  /  " + tr(worlds[stage]).toUpperCase(), W / 2, oy + 21, compact ? 12 : 10, "#9dd8d2", "center", 700);
+  label(objective(), W / 2, oy + 45, compact ? 16 : 15, "#fff0cf", "center", 650);
+  const target = gates.find((g) => !g.on);
+  if ((target ? target.x : 3350) - cam > W * 0.8)
+    label("→", ox + ow - 21, oy + 44, 18, "#ffe299");
   if (t < until) {
-    rect(W / 2 - 195, 105, 390, 40, "#14112ee6", 19);
-    label(notice, W / 2, 131, 16, "#7effec");
+    const ny = compact ? 193 : 95;
+    const nw = Math.min(W - 40, 440);
+    rect(W / 2 - nw / 2, ny, nw, 42, "#11132feb", 14);
+    label(notice, W / 2, ny + 27, 14, "#8df5e4");
   }
 }
 function press(k) {
@@ -347,6 +369,7 @@ function press(k) {
   wake();
   started = true;
   keys[k] = true;
+  if (k === "c") pulseBlast();
   if (k === "shift" && !has(2)) say("Impulso · disponible en el capítulo 2");
   if (k === "shift" && has(2) && cooldown <= 0) {
     dashLeft = 0.16;
@@ -371,6 +394,7 @@ onkeydown = (e) => {
   if (
     [
       "x",
+      "c",
       "shift",
       "a",
       "d",
@@ -391,6 +415,7 @@ for (const [id, k] of [
   ["right", "d"],
   ["jump", "w"],
   ["fire", "x"],
+  ["pulse", "c"],
   ["dash", "shift"],
 ]) {
   const b = $(id);

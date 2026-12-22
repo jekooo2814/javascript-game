@@ -1,6 +1,7 @@
 // Recorre la campaña con las físicas del juego. Adelanta el reloj a 120 Hz.
 () => {
   const events = [];
+  let retries = 0;
   function click(i = 0) {
     box.querySelectorAll(".buttons button")[i].click();
   }
@@ -20,22 +21,41 @@
     if (box.open) {
       if (mode === "code") {
         answer(boss ? 8 - boss.hp / 4 : gates.find((g) => !g.on).id);
-      } else if (mode === "end") {
+      } else if (mode === "memory") {
+        events.push("memory");
+        click();
+      } else if (mode === "epilogue") {
         if (book.won)
           return [events, book.learned, box.querySelector("h2").textContent];
+        click();
+      } else if (mode === "end") {
         events.push("portal " + stage);
         click();
         click();
       } else if (mode === "duel") {
         events.push("Nox");
         click();
+      } else if (mode === "lost") {
+        if (++retries > 24) throw Error("Demasiados reintentos " + events);
+        events.push("retry");
+        click();
       } else throw Error("Se detuvo en " + mode + " " + stage + " " + p.x);
       continue;
     }
     keys.x = true;
+    keys.a = keys.d = false;
     if (boss) {
-      if (boss.orbs.some((o) => o.x > p.x && o.x - p.x < 104) && p.floor)
-        jumpTime = 0.12;
+      const drops = boss.orbs.some((o) => o.kind === "drop" && Math.abs(o.x - p.x) < 85);
+      if (boss.warning?.kind === "drop" || drops) {
+        keys.a = p.x > 38;
+        keys.d = p.x <= 32;
+      } else {
+        keys.d = p.x < 90;
+        keys.a = p.x > 112;
+      }
+      const wave = boss.orbs.some((o) => o.kind === "wave" && o.x > p.x && o.x - p.x < 112);
+      const high = boss.orbs.some((o) => o.kind === "high" && Math.abs(o.x - p.x) < 155);
+      if (wave && !high && p.floor) jumpTime = 0.12;
     } else {
       keys.d = true;
       let a = platforms.find(

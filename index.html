@@ -1,19 +1,24 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426"><meta name="description" content="Una aventura de plataformas, historia y JavaScript entre las islas del ocaso.">
 <title>Luma · Islas del Ocaso</title>
 <link rel="icon" href="assets/luma.svg">
 <link rel="stylesheet" href="style.css"></head>
 <body>
-<main><canvas id="screen" height="1080" width="1920"></canvas>
-<footer><button id="left">‹</button><button id="right">›</button><button id="fire" aria-label="Disparo">✧</button><button id="dash" aria-label="Impulso">»</button><button id="jump" aria-label="Salto">↑</button></footer></main>
+<main><canvas id="screen" height="1080" width="1920" role="img" aria-label="Aventura de Luma entre islas flotantes"></canvas>
+<footer aria-label="Controles táctiles"><button id="left" aria-label="Izquierda">‹</button><button id="right" aria-label="Derecha">›</button><button id="fire" aria-label="Disparo">✧</button><button id="pulse" aria-label="Pulso de Brizna" hidden>✦</button><button id="dash" aria-label="Impulso" hidden>»</button><button id="jump" aria-label="Salto">↑</button></footer></main>
 <section id="title">
 <div class="start">
 <h1>Luma</h1><div class="sub">Islas del Ocaso</div>
+<p class="tagline">Restaura el amanecer. Comprende la noche.</p>
 <div class="filigree">✦</div>
 <button class="gold" id="start">Comenzar aventura</button>
-<button onclick="chapters()"><i>♢</i>Capítulos</button>
-<button onclick="journal()"><i>✧</i>Diario de Luma</button>
-<button onclick="settings()"><i>⚙︎</i>Ajustes</button>
+<p id="journey" aria-live="polite"></p>
+<button id="newGame" onclick="newAdventure()" hidden>Nueva aventura</button>
+<button data-menu onclick="chapters()"><i>♢</i>Capítulos</button>
+<button data-menu onclick="journal()"><i>✧</i>Diario de Luma</button>
+<button data-menu onclick="settings()"><i>⚙︎</i>Ajustes</button>
+<p class="title-help">Teclado · Táctil · Guardado automático</p>
 </div>
 <div id="embers"></div>
 </section>
